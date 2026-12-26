@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../schema/film.schema.json",
+  "title": "Episode 1 — The Wheel: Survivor vs. First Invention",
+  "format": "9:16",
+  "fps": 30,
+  "theme": "paper",
+  "voice": {
+    "provider": "kokoro",
+    "voice": "am_michael",
+    "speed": 1.1,
+    "lufs": -16
+  },
+  "music": {
+    "style": "calm-piano",
+    "volume": 1,
+    "seed": 35
+  },
+  "captions": {
+    "style": "box",
+    "words": 5,
+    "y": 1640,
+    "size": 56,
+    "width": 920
+  },
+  "clips": [
+    {
+      "id": "intro",
+      "label": "Portrait title card",
+      "intro": {
+        "style": "logo",
+        "logo": "cart",
+        "title": "Who invented the [wheel]?",
+        "subtitle": "Episode 1 · evidence vs. certainty"
+      }
+    },
+    {
+      "id": "hook",
+      "label": "The famous question",
+      "duration": "auto",
+      "vo": "Who invented the wheel around thirty-five hundred BCE? We do not know. The oldest surviving wooden wheel offers a clue, not the first wheel.",
+      "visual": "A cart and a huge 3500 BCE date establish the question. ‘Unknown’ gives way to ‘oldest survivor: a clue’ as the figure points and shrugs.",
+      "sfx": [
+        {
+          "at": 0.35,
+          "name": "pop",
+          "volume": 0.35
+        },
+        {
+          "at": 2,
+          "name": "sting",
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "ljubljana",
+      "label": "The dated artifact",
+      "duration": "auto",
+      "vo": "In Slovenia's Ljubljana Marshes, archaeologists dated a wooden wheel and oak axle to roughly thirty-three hundred BCE. It is the oldest known wooden wheel.",
+      "visual": "A labelled, illustrative wheel-and-axle reconstruction rests on the ground in Slovenia. The subtitle changes from the approximate date to ‘oldest known wooden wheel’.",
+      "sfx": [
+        {
+          "at": 0.6,
+          "name": "pop",
+          "volume": 0.35
+        },
+        {
+          "at": 9.3,
+          "name": "ding",
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "distinction",
+      "label": "Survivor is not inventor",
+      "duration": "auto",
+      "vo": "But an old survivor is not the first invention. This find cannot tell us who built the very first wheel, or even where that wheel was born.",
+      "visual": "The artifact sits above a large question mark while the figure shrugs. ‘Origin: unconfirmed’ appears in red.",
+      "sfx": [
+        {
+          "at": 4.9,
+          "name": "boing",
+          "volume": 0.3
+        },
+        {
+          "at": 5.6,
+          "name": "error",
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "label": "The unresolved origin",
+      "duration": "auto",
+      "tail": 0.8,
+      "vo": "Early wheeled vehicles appear around thirty-five hundred BCE in several regions, so that date does not confirm a single birthplace. The first wheel remains a mystery. Follow for the full episode.",
+      "visual": "A map gains three location pins for early evidence in several regions. A question mark replaces any single birthplace; the figure waves toward the follow prompt.",
+      "sfx": [
+        {
+          "at": 4.28,
+          "name": "pop",
+          "volume": 0.3
+        },
+        {
+          "at": 6.4,
+          "name": "whoosh",
+          "volume": 0.3
+        },
+        {
+          "at": 10.65,
+          "name": "chime",
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Portrait follow card",
+      "outro": {
+        "style": "cta",
+        "logo": "cart",
+        "title": "Oldest survivor ≠ [first invention]",
+        "tagline": "The first wheel's origin is unconfirmed",
+        "cta": "Follow for the full episode"
+      }
+    }
+  ]
+}
