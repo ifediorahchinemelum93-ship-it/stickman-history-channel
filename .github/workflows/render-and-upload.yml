@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       episode_path:
-        description: "Path to episode folder (e.g. episodes/ep001-wheel/short)"
+        description: "Path to episode folder (e.g. episodes/ep001-the-wheel/short)"
         required: true
       low_memory:
         description: "Use streaming low-memory mode (recommended for >3 min)"
@@ -14,6 +14,10 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
+    env:
+      # Secrets cannot be used directly in an if condition. Keep only a boolean
+      # at job scope and pass the credentials to the upload step itself.
+      YOUTUBE_UPLOAD_ENABLED: ${{ secrets.YOUTUBE_REFRESH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -28,10 +32,14 @@ jobs:
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
-      - name: Install stickman-kino toolchain
+      - name: Install and test stickman-kino toolchain
         run: |
           npm ci
+          npm test
           node bin/stickman.mjs setup
+
+      - name: Generate narration, music, and SFX
+        run: node bin/stickman.mjs audio "${{ inputs.episode_path }}"
 
       - name: Check layout, contrast, and lint
         run: node bin/stickman.mjs check "${{ inputs.episode_path }}"
@@ -45,7 +53,7 @@ jobs:
           node bin/stickman.mjs render "${{ inputs.episode_path }}" $FLAGS
 
       - name: Upload to YouTube (Unlisted)
-        if: env.YOUTUBE_REFRESH_TOKEN != ''
+        if: env.YOUTUBE_UPLOAD_ENABLED == 'true'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
