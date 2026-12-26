@@ -51,6 +51,12 @@ jobs:
             FLAGS="$FLAGS --low-memory"
           fi
           node bin/stickman.mjs render "${{ inputs.episode_path }}" $FLAGS
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep001-the-wheel-short
+          path: episodes/ep001-the-wheel/short/**/*.mp4
+          if-no-files-found: warn
 
       - name: Upload to YouTube (Unlisted)
         if: env.YOUTUBE_UPLOAD_ENABLED == 'true'
